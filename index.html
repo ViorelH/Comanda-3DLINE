@@ -170,12 +170,23 @@ button {
 }
 button:hover { background: #203455 }
 button:active { background: #0a1325 }
-button:focus-visible { outline: 3px solid #087549; outline-offset: 4px }
+button:focus-visible, footer a:focus-visible { outline: 3px solid #087549; outline-offset: 4px }
 footer {
   color: #5e6f86;
   gap: 6px;
   font-size: .8125rem;
-  margin-top: clamp(16px, 2.7svh, 24px);
+  margin-top: clamp(4px, 1svh, 10px);
+  flex-wrap: wrap;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 2px;
+  color: #086441;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  border-radius: 4px;
 }
 
 @media (max-height: 720px) {
@@ -191,7 +202,7 @@ footer {
   body { padding-block: 12px }
   .art { height: 74px; margin-bottom: 9px }
   #message { margin-top: 4px }
-  .amount, footer { margin-top: 12px }
+  .amount { margin-top: 12px }
   dl { gap: 10px }
 }
 @media (max-width: 360px) {
@@ -401,6 +412,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <footer>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
       Simulare de plată
+      <span aria-hidden="true">&middot;</span>
+      <a href="https://3dline.ro" target="_blank" rel="noopener noreferrer">
+        3dline.ro
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
     </footer>
   </main>
 
@@ -430,7 +446,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       time.textContent = date + ', ' + clock;
       document.querySelector('#date-row').hidden = false;
       button.hidden = false;
-      timer = setTimeout(reveal, 15000);
+      timer = setTimeout(reveal, 30000);
       display([
         'Plată efectuată cu succes',
         'Vă mulțumim pentru comandă!',
